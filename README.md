@@ -53,6 +53,26 @@ Step 3 requires a local [Ollama](https://ollama.com) server running the
 `http://localhost:11434`). It's resumable — re-running it skips rows
 already present in `data/01_translated_es.jsonl`.
 
+### WSL2 + Ollama on Windows
+
+If Ollama runs on Windows but you run these scripts from WSL2, `localhost`
+in WSL2 does **not** reach the Windows host, so `OLLAMA_URL` needs to
+point at the Windows host IP instead:
+
+```bash
+# from inside WSL2 — prints the Windows host IP
+ip route show default | awk '{print $3}'
+```
+
+Set `OLLAMA_URL=http://<that IP>:11434` in `.env`. This IP can change
+across reboots, so re-check it if the connection starts failing again.
+
+You also need Ollama on Windows to actually listen on that interface
+instead of just `127.0.0.1`. Set the `OLLAMA_HOST` environment variable
+to `0.0.0.0` on Windows (System Properties → Environment Variables, or
+`setx OLLAMA_HOST 0.0.0.0` in PowerShell) and restart Ollama, and allow
+port 11434 through Windows Firewall for private networks.
+
 **The Hugging Face dataset and model repos are created as PRIVATE by
 default** (`private=True` in `push_to_hub.py`), same access model as any
 other private HF repo — gated by your `HF_TOKEN`.
