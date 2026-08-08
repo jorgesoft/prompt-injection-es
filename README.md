@@ -23,10 +23,17 @@ prototype quality, not production.
 ```bash
 git clone <this repo>
 cd prompt-injection-es
+python3 -m venv venv
+source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 # fill in HF_TOKEN and HF_USERNAME in .env
 ```
+
+On Debian/Ubuntu, `pip install` outside a venv fails with
+`externally-managed-environment` (PEP 668) — the venv above avoids that.
+Remember to `source venv/bin/activate` again in any new shell before
+running the scripts below.
 
 Run the scripts in order:
 
