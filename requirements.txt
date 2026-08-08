@@ -1,0 +1,8 @@
+requests
+tqdm
+scikit-learn
+sentence-transformers
+joblib
+huggingface_hub
+python-dotenv
+datasets

@@ -1,0 +1,8 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+data/*.jsonl
+models/*.joblib
+models/metrics.json
+.env
